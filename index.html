@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LobbyLab — Blooket Bot Dashboard</title>
+<style>
+:root{--bg:#0b1020;--panel:#131b30;--panel2:#19243d;--line:#293653;--text:#eef3ff;--muted:#9ba9c7;--accent:#8b7cff;--cyan:#4bd5e8;--green:#48d597;--red:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1c2850 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:28px 20px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;letter-spacing:.2px}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--accent),var(--cyan));display:grid;place-items:center;color:#0b1020;font-weight:900;font-size:20px}.pill{border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:7px 12px;font-size:12px}
+.hero{margin:25px 0 24px}.eyebrow{color:var(--cyan);font-size:12px;text-transform:uppercase;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:10px 0}.hero p{color:var(--muted);max-width:650px;margin:0}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.card{background:linear-gradient(180deg,rgba(25,36,61,.96),rgba(19,27,48,.96));border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:0 18px 50px #0002}.card h2{font-size:17px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+label{display:block;color:#cbd5eb;font-size:13px;font-weight:650;margin:15px 0 7px}input,textarea,select{width:100%;background:#0d1528;border:1px solid #31415f;border-radius:10px;padding:12px 13px;color:var(--text);font:inherit;outline:none}input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #8b7cff22}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rangehead{display:flex;justify-content:space-between;align-items:center}.count{color:var(--cyan);font-weight:800}.range{width:100%;accent-color:var(--accent);padding:0}
+.actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}button{border:0;border-radius:10px;padding:11px 16px;font:700 14px inherit;cursor:pointer}.primary{background:linear-gradient(110deg,var(--accent),#6b9cff);color:white}.secondary{background:#263451;color:var(--text);border:1px solid #3a4a69}.danger{background:#3a2030;color:#ffb1bc;border:1px solid #704052}button:disabled{opacity:.45;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.stat{background:#0d1528;border:1px solid var(--line);border-radius:12px;padding:13px}.stat b{font-size:22px;display:block}.stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}.dot{width:8px;height:8px;border-radius:50%;background:#71809e}.dot.live{background:var(--green);box-shadow:0 0 12px #48d59799}
+.list{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto}.bot{display:flex;align-items:center;justify-content:space-between;background:#0d1528;border:1px solid var(--line);border-radius:10px;padding:10px 12px}.bot small{color:var(--muted)}.tag{font-size:11px;color:var(--cyan);background:#163344;padding:4px 7px;border-radius:999px}
+.notice{margin-top:18px;border:1px solid #665b35;background:#302a1b;color:#e9dba9;padding:13px 15px;border-radius:12px;font-size:12px}.log{background:#0a1120;border:1px solid var(--line);border-radius:12px;padding:12px;height:145px;overflow:auto;color:#aebbd4;font:12px/1.7 ui-monospace,monospace}.log div:before{content:"› ";color:var(--cyan)}footer{color:#7483a2;text-align:center;font-size:12px;margin-top:26px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.top{align-items:flex-start}.row{grid-template-columns:1fr}.wrap{padding:20px 14px 40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">L</div>LobbyLab</div><div class="pill">COMMUNITY PROJECT · DEMO MODE</div></header>
+<section class="hero"><div class="eyebrow">Game-night control center</div><h1>Your lobby.<br><span style="color:var(--cyan)">Your setup.</span></h1><p>A clean control panel for planning a Blooket-style lobby test. Configure sample participants, preview the roster, and run a local simulation.</p></section>
+<div class="grid">
+<section class="card">
+<h2>Session setup</h2><p class="sub">Configure a local demo session.</p>
+<label for="game">Game ID (demo label)</label><input id="game" inputmode="numeric" placeholder="Enter a sample game ID" maxlength="20">
+<div class="row"><div><label for="prefix">Name prefix</label><input id="prefix" value="Player"></div><div><label for="quantity">Participants</label><div class="rangehead"><span class="sub" style="margin:0">Demo roster size</span><b class="count" id="count">12</b></div><input class="range" id="quantity" type="range" min="1" max="50" value="12"></div></div>
+<label for="names">Custom names (optional, one per line)</label><textarea id="names" rows="4" placeholder="Nova&#10;Pixel&#10;Comet"></textarea>
+<div class="actions"><button class="primary" id="start">▶ Start simulation</button><button class="secondary" id="preview">Preview roster</button><button class="danger" id="stop" disabled>■ Stop</button></div>
+<div class="notice"><b>Demo-only:</b> This page creates a local roster preview and simulated activity. It does not open incognito tabs, connect to Blooket, or send participants into a live game.</div>
+</section>
+<section class="card">
+<h2>Session overview</h2><p class="sub">Live status for this browser session.</p>
+<div class="stats"><div class="stat"><b id="total">0</b><span>Roster</span></div><div class="stat"><b id="joined">0</b><span>Simulated</span></div><div class="stat"><b id="elapsed">—</b><span>Status</span></div></div>
+<div class="status"><span class="dot" id="dot"></span><span id="status">Idle · waiting for setup</span></div>
+<label>Participant roster</label><div class="list" id="roster"><div class="bot"><span><b>No participants yet</b><br><small>Preview your roster to begin</small></span><span class="tag">EMPTY</span></div></div>
+<label>Activity log</label><div class="log" id="log"><div>LobbyLab initialized.</div><div>Demo mode is active.</div></div>
+</section>
+</div>
+<footer>LobbyLab · Independent demo interface · Not affiliated with Blooket</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);let timer=null,idx=0,people=[];
+function makeNames(){const custom=$('names').value.split(/\n/).map(x=>x.trim()).filter(Boolean);if(custom.length)return custom.slice(0,50);return Array.from({length:+$('quantity').value},(_,i)=>$('prefix').value.trim()+` ${i+1}`)}
+function log(s){const d=document.createElement('div');d.textContent=new Date().toLocaleTimeString()+'  '+s;$('log').appendChild(d);$('log').scrollTop=$('log').scrollHeight}
+function render(){people=makeNames();$('total').textContent=people.length;$('joined').textContent='0';$('roster').innerHTML='';people.forEach((name,i)=>{const el=document.createElement('div');el.className='bot';const left=document.createElement('span');const b=document.createElement('b');b.textContent=name;const small=document.createElement('small');small.textContent='Participant '+(i+1);left.append(b,document.createElement('br'),small);const tag=document.createElement('span');tag.className='tag';tag.textContent='READY';el.append(left,tag);$('roster').append(el)});$('status').textContent='Roster ready · local preview';log(`Prepared ${people.length} sample participants.`)}
+$('quantity').addEventListener('input',()=> $('count').textContent=$('quantity').value);
+$('preview').onclick=render;
+$('start').onclick=()=>{if(timer) return;render();idx=0;$('start').disabled=true;$('stop').disabled=false;$('dot').classList.add('live');$('status').textContent='Running local simulation';$('elapsed').textContent='RUNNING';log('Started local simulation. No external game connection.');const tags=[...$('roster').querySelectorAll('.tag')];timer=setInterval(()=>{if(idx>=tags.length){clearInterval(timer);timer=null;$('start').disabled=false;$('stop').disabled=true;$('status').textContent='Simulation complete';$('elapsed').textContent='DONE';$('dot').classList.remove('live');log('Simulation completed.');return}tags[idx].textContent='SIMULATED';tags[idx].style.color='#48d597';tags[idx].style.background='#15382f';idx++;$('joined').textContent=idx},250)};
+$('stop').onclick=()=>{if(timer)clearInterval(timer);timer=null;$('start').disabled=false;$('stop').disabled=true;$('dot').classList.remove('live');$('status').textContent='Simulation stopped';$('elapsed').textContent='STOPPED';log('Simulation stopped by user.')};
+</script>
+</body></html>
